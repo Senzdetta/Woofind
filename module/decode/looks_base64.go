@@ -8,7 +8,10 @@ import (
 
 func looksBase64(s string) bool {
     for _, c := range s {
-        if !strings.Contains("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", string(c)) {
+        if !strings.Contains(
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",
+            string(c),
+        ) {
             return false
         }
     }
