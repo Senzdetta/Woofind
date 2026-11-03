@@ -9,13 +9,14 @@ import (
 
 type UserAudit struct{}
 func (c UserAudit) Execute(args []string) {
-    prefix := os.Getenv("PREFIX")
-    if prefix == "" {
-        prefix = "/usr"
+    passwdFile := "/etc/passwd"
+    shadowFile := "/etc/shadow"
+
+    if prefix := os.Getenv("PREFIX"); prefix != "" {
+        passwdFile = prefix + "/etc/passwd"
+        shadowFile = prefix + "/etc/shadow"
     }
 
-    passwdFile := prefix + "/etc/passwd"
-    shadowFile := prefix + "/etc/shadow"
     shellStr := ""
 
     for i := 2; i < len(args); i++ {
