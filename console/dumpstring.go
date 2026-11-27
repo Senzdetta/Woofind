@@ -15,7 +15,7 @@ func (c Dumpstring) Execute(args []string) {
         os.Exit(1)
     }
 
-    dumpstring.Analyzer(args[2])
+    dumpstring.Execute(args[2])
 }
 
 // Copyright (c) 2026 Senzdetta

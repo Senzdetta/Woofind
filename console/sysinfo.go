@@ -8,7 +8,7 @@ import (
 
 type Sysinfo struct{}
 func (c Sysinfo) Execute(args []string) {
-    sysinfo.MachineInfo()
+    sysinfo.Execute()
 }
 
 // Copyright (c) 2026 Senzdetta

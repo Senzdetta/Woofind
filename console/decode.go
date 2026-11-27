@@ -29,7 +29,11 @@ func (c Decode) Execute(args []string) {
         }
     }
 
-    decode.ExecBrute(input, limit, disable)
+    decode.Execute(
+        input,
+        limit,
+        disable,
+    )
 }
 
 // Copyright (c) 2026 Senzdetta

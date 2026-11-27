@@ -8,8 +8,8 @@ import (
     "github.com/Senzdetta/Woofind/utils/invinput"
 )
 
-type VarAddr struct{}
-func (c VarAddr) Execute(args []string) {
+type Varaddr struct{}
+func (c Varaddr) Execute(args []string) {
     if len(args) < 3 {
         invinput.MissingArgument()
         os.Exit(1)
@@ -28,7 +28,10 @@ func (c VarAddr) Execute(args []string) {
         }
     }
 
-    varaddr.MemoryAddress(varName, shiftAddr)
+    varaddr.Execute(
+        varName,
+        shiftAddr,
+    )
 }
 
 // Copyright (c) 2026 Senzdetta

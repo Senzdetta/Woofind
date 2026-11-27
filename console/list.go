@@ -15,7 +15,7 @@ func (c List) Execute(args []string) {
         os.Exit(1)
     }
 
-    list.Show(os.Args[2])
+    list.Execute(os.Args[2])
 }
 
 // Copyright (c) 2026 Senzdetta

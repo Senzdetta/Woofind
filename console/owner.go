@@ -42,7 +42,12 @@ func (c Owner) Execute(args []string) {
         }
     }
 
-    owner.OwnScan(targetPath, ownerList, threads, force)
+    owner.Execute(
+        targetPath,
+        ownerList,
+        threads,
+        force,
+    )
 }
 
 // Copyright (c) 2026 Senzdetta
