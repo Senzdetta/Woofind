@@ -1,2 +1,10 @@
-.vscode/
-.devphase/
+/.privdat/
+/.devphase/
+/.deprecated/
+/.legacy/
+
+__pycache__/
+node_modules/
+
+*.pyc
+.nomedia

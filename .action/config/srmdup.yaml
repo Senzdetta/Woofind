@@ -1,0 +1,7 @@
+- Target:
+    - module/patternscan/patterns/patterns.txt
+  type: file
+  sort: true
+  remove_duplicat: true
+  remove_comment: true
+  remove_empty_line: true

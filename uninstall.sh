@@ -1,66 +1,71 @@
 #!/usr/bin/env bash
+# https://github.com/SenzdettaCore/blsys
 
-set -o errexit
+blsys="${HOME}/go/bin/blsys"
+blsys_url="github.com/SenzdettaCore/blsys@latest"
+msgblsys="Updating"
 
-src="${BASH_SOURCE[0]}"
-while [[ -h "${src}" ]]; do
-    dir="$(
-        cd -P "$(
-            command dirname "${src}"
-        )" > /dev/null 2>&1 && pwd
-    )"
-    src="$(command readlink "${src}")"
-    [[ "${src}" != /* ]] && src="${dir}/${src}"
-done
-
-dir="$(
-    cd -P "$(
-        command dirname "${src}"
-    )" > /dev/null 2>&1 && pwd
-)"
-
-export root="${dir}"; readonly root
-source "${root}/.install/include.sh"
-
-include : '(
-    .install/color
-    .install/variable
-    .install/error
-    .install/getinstall
-)'
-
-HOME="${HOME}"
-__RMBK__=false
-
-while [[ ${#} -gt 0 ]]; do
-    case "${1}" in
-        "--home="*) export HOME="${1#*=}" ;;
-        "--remove-backup") export __RMBK__=true ;;
-    esac
-    shift
-done
-
-if [[ "${__RMBK__}" == true ]]; then
-    install::getinstall \
-        "command rm -f ${opt}/${targetins}_*.zip.bak" \
-        "Removing all backup..."
+if [[ ! -f "${blsys}" ]]; then
+    msgblsys="Installing"
+    echo -e "\x1b[0;33m[!] \x1b[0mBuild system: \x1b[0;32m${blsys} \x1b[0mNot found!" >&2
+    if ! command -v go > /dev/null 2>&1; then
+        echo -e "\x1b[1;31m[!] \x1b[0mGolang is not installed!" >&2
+        echo -e "\x1b[1;31m[!] \x1b[0mPlease installed first!" >&2
+        exit 1
+    fi
 fi
 
-install::getinstall \
-    "command rm -rf ${opt}/${targetins}" \
-    "Removing: ${color_GG}${opt}/${targetins}${color_N}"
+export GOPROXY=direct
+export GOSUMDB=off
 
-install::getinstall \
-    "command rm -f ${bin}/${targetins}" \
-    "Removing: ${color_GG}${bin}/${targetins}${color_N}"
-
-if [[ -d "${HOME}/.${targetins}_log" ]]; then
-    install::getinstall \
-        "command rm -rf ${HOME}/.${targetins}_log" \
-        "Removing: ${color_GG}${HOME}/.${targetins}_log${color_N}"
+echo -ne "\x1b[1;34m[*] \x1b[0m${msgblsys}: \x1b[0;32m${blsys_url}\x1b[0m"
+command go install "${blsys_url}" > /dev/null 2>&1
+if [[ "${?}" -eq 0 ]] then
+    echo -e " \x1b[1;90m- \x1b[0mexit: \x1b[0;32m${?}\x1b[0m"
+else
+    echo -e " \x1b[1;90m- \x1b[0merror: \x1b[1;31m${?}\x1b[0m"
+    exit 1
 fi
 
-echo -e "${color_GG}[+] ${color_N}${targetins^} removed!"
+unset GOPROXY
+unset GOSUMDB
+unset blsys_url
+unset msgblsys
 
-trap - ERR EXIT
-exit ${?}
+export PATH="${PATH}:${blsys%/blsys}"; readonly PATH
+unset blsys
+
+export __root__="$(
+    command blsys \
+        --lookpath "${BASH_SOURCE[0]}" \
+        --rtt 0
+)"; readonly __root__
+
+user_platform="$(command blsys --platform)"
+
+euid="$(command blsys --geteuid)"
+if [[ "${user_platform}" != 'android' ]]; then
+    if [[ ${euid} -eq 0 ]]; then
+        echo -e "\x1b[1;31m[!] \x1b[0mEUID: \x1b[0;32m${euid} \x1b[0mroot required!" >&2
+        exit 1
+    fi
+fi
+
+unset user_platform
+unset euid
+
+if ((
+    BASH_VERSINFO[0] < 4 ||
+    (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] < 4)
+)); then
+    echo -e "\x1b[0;33m[!] \x1b[0mWarning bash version: \x1b[0;31m${BASH_VERSION} \x1b[1;90m< \x1b[0;32mv4.4\x1b[0m" >&2
+fi
+
+source <(command blsys --codegen 'import')
+
+echo -e "\x1b[1;34m[*] \x1b[0mCall: \x1b[0;32mblsys::uninstall\x1b[0m"
+source "${__root__}/.blsys/uninstall.sh"
+blsys::uninstall "${@}"
+exit 0
+
+# Copyright (c) 2026 Senzdetta
