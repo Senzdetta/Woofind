@@ -8,7 +8,7 @@ import (
 
 type Checkroot struct{}
 func (c Checkroot) Execute(args []string) {
-    checkroot.GetCheck()
+    checkroot.Execute()
 }
 
 // Copyright (c) 2026 Senzdetta

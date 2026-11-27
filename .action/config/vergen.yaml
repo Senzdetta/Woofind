@@ -2,6 +2,6 @@
   replace: "version: "
   new: '"{newstr}"'
 
-- File: module/version/woofind_version.go
-  replace: "version = "
+- File: utils/vcore/variable.go
+  replace: "Version = "
   new: '"{newstr}"'

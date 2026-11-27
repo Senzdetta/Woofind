@@ -8,7 +8,7 @@ script_dir = Path(__file__).resolve().parent
 project_root = script_dir.parent
 
 list_dir = project_root / "module" / "list" / "list"
-metafile = project_root / "module" / "helper" / "metadata" / "list.json"
+metafile = project_root / "module" / "help" / "metadata" / "list.json"
 
 def update_list_metadata():
     if not os.path.exists(list_dir):

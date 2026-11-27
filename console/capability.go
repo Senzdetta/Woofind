@@ -39,7 +39,11 @@ func (c Capability) Execute(args []string) {
         }
     }
 
-    capability.Getcap(targetPath, capList, threads)
+    capability.Execute(
+        targetPath,
+        capList,
+        threads,
+    )
 }
 
 // Copyright (c) 2026 Senzdetta

@@ -7,8 +7,8 @@ import (
     "github.com/Senzdetta/Woofind/module/useraudit"
 )
 
-type UserAudit struct{}
-func (c UserAudit) Execute(args []string) {
+type Useraudit struct{}
+func (c Useraudit) Execute(args []string) {
     passwdFile := "/etc/passwd"
     shadowFile := "/etc/shadow"
 
@@ -39,8 +39,10 @@ func (c UserAudit) Execute(args []string) {
         }
     }
 
-    useraudit.UserScan(
-        passwdFile, shadowFile, shellStr,
+    useraudit.Execute(
+        passwdFile,
+        shadowFile,
+        shellStr,
     )
 }
 

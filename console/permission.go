@@ -39,7 +39,11 @@ func (c Permission) Execute(args []string) {
         }
     }
 
-    permission.PermScan(targetPath, permList, threads)
+    permission.Execute(
+        targetPath,
+        permList,
+        threads,
+    )
 }
 
 // Copyright (c) 2026 Senzdetta

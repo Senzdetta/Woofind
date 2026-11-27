@@ -8,7 +8,7 @@ import (
 
 type Procinfo struct{}
 func (c Procinfo) Execute(args []string) {
-    procinfo.ShowProcInfo()
+    procinfo.Execute()
 }
 
 // Copyright (c) 2026 Senzdetta

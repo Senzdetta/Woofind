@@ -6,8 +6,8 @@ import (
     "github.com/Senzdetta/Woofind/module/dumpenvaddr"
 )
 
-type DumpEnvAddr struct{}
-func (c DumpEnvAddr) Execute(args []string) {
+type Dumpenvaddr struct{}
+func (c Dumpenvaddr) Execute(args []string) {
     shiftAddr := ""
     for i := 2; i < len(args); i++ {
         switch args[i] {
@@ -19,7 +19,7 @@ func (c DumpEnvAddr) Execute(args []string) {
         }
     }
 
-    dumpenvaddr.MemoryDump(shiftAddr)
+    dumpenvaddr.Execute(shiftAddr)
 }
 
 // Copyright (c) 2026 Senzdetta

@@ -4,7 +4,9 @@ package invinput
 
 import (
     "fmt"
+    "strings"
     "github.com/Senzdetta/Woofind/utils/color"
+    "github.com/Senzdetta/Woofind/utils/vcore"
 )
 
 func InvalidOption(input string) {
@@ -14,8 +16,8 @@ func InvalidOption(input string) {
     )
 
     fmt.Printf(
-        "%s[!] %sTry: %swoofind --help%s\n",
-        color.R, color.N, color.GG, color.N,
+        "%s[!] %sTry: %s%s --help%s\n",
+        color.R, color.N, color.GG, strings.ToLower(vcore.Name), color.N,
     )
 }
 
