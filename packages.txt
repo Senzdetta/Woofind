@@ -1,0 +1,4 @@
+golang::golang-go::go
+coreutils
+procps
+inetutils::inet-utils::hostname

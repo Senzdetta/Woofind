@@ -1,0 +1,15 @@
+appname: "woofind"
+appsource: "woofind.go"
+
+platform: [
+    "linux"
+    "android"
+]
+
+group iargs: {
+
+}
+
+group uargs: {
+
+}

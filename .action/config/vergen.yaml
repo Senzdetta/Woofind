@@ -1,0 +1,7 @@
+- File: .action/config/readmegen.yaml
+  replace: "version: "
+  new: '"{newstr}"'
+
+- File: module/version/woofind_version.go
+  replace: "version = "
+  new: '"{newstr}"'

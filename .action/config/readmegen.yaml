@@ -1,0 +1,33 @@
+output: README.md
+project: Woofind
+version: "v0.1.20261128"
+language: go
+platform: linux
+license: GPL-3.0
+description: "Woofind is a CLI toolkit for system exploration, security auditing, and data inspection."
+
+sections:
+  - features:
+      items:
+        - "Analyze running processes and resource usage."
+        - "Detect misconfigurations and potential risks."
+        - "Decode and analyze encoded data automatically."
+        - "Extract insights from strings (entropy, hashes, metadata)."
+        - "Scan files and directories for capabilities, permissions, ownership, and patterns."
+
+  - disclaimer:
+      docpath: .docs/disclaimer.md
+
+  - installation:
+      docpath: .docs/install.md
+
+  - usage_example:
+      items:
+        - "--pattern-scan mydir/"
+        - "--capability /usr/sbin/ 'cap_sys_ptrace:cap_setuid:cap_net_raw' --threads 100"
+        - "--useraudit --passwd mypasswd --shadow myshadow"
+        - "--decode susfile.txt --limit unlimit --disable 'rot13:morse'"
+        - "--owner /usr/bin/ --force"
+
+  - more:
+      docpath: .docs/__more__.md

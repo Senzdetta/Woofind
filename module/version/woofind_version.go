@@ -9,7 +9,7 @@ import (
 
 const (
     name = "Woofind"
-    version = "v0.1.20261103"
+    version = "v0.1.20261128"
     developer = "Senzdetta"
     homepage = "https://github.com/Senzdetta/Woofind"
 )

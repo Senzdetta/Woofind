@@ -11,40 +11,42 @@ import (
 )
 
 func MemoryAddress(varName string, shiftAddrStr string) {
-    val := os.Getenv(varName)
-    if val == "" {
+    val, ok := os.LookupEnv(varName)
+    if !ok || val == "" {
         fmt.Printf(
-            "%s[!] %sEnvironment variable: %s%s %sis empty value!\n",
+            "%s[!] %sEnvironment variable: %s%s %sis empty or unset!\n",
             color.R, color.N, color.GG, varName, color.N,
         )
         return
     }
 
     var shift int64 = 0
-    var err error
-
     if shiftAddrStr != "" {
-        shift, err = strconv.ParseInt(
-            shiftAddrStr, 10, 64,
-        )
+        parsed, err := strconv.ParseInt(shiftAddrStr, 0, 64)
         if err != nil {
-            shift = 0
+            fmt.Printf(
+                "%s[!] %sInvalid shift value: %s%s%s\n",
+                color.R, color.N, color.GG, shiftAddrStr, color.N,
+            )
+            return
         }
+        shift = parsed
     }
 
-    origPtr := uintptr(
-        unsafe.Pointer(
-            unsafe.StringData(val),
-        ),
-    )
-    shiftedPtr := origPtr + uintptr(shift)
+    dataPtr := unsafe.StringData(val)
+    origAddr := uintptr(unsafe.Pointer(dataPtr))
+
+    shiftedPtr := unsafe.Add(unsafe.Pointer(dataPtr), shift)
+    shiftedAddr := uintptr(shiftedPtr)
+    varAddr := uintptr(unsafe.Pointer(&val))
 
     fmt.Printf(
-        "%s%s%s: %s%s %s-> %s0x%x%s:%s0x%x%s\n",
+        "%s%s%s: %s%s %s-> %svar%s:%s0x%x%s, %sdata%s:%s0x%x%s, %sshifted%s:%s0x%x%s\n",
         color.BB, varName, color.N,
         color.GG, val, color.DG,
-        color.CC, origPtr, color.DG,
-        color.YY, shiftedPtr, color.N,
+        color.WW, color.DG, color.YY, varAddr, color.DG,
+        color.WW, color.DG, color.CC, origAddr, color.DG,
+        color.WW, color.DG, color.BB, shiftedAddr, color.N,
     )
 }
 

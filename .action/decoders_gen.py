@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 script_dir = Path(__file__).resolve().parent
-project_root = script_dir.parent.parent
+project_root = script_dir.parent
 
 input_file = project_root / "module" / "decode" / "brute.go"
 output_file = project_root / "module" / "list" / "list" / "decoders.txt"

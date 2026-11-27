@@ -1,5 +1,0 @@
-coreutils
-inetutils::{inet-utils,hostname}
-golang::golang-go
-zip
-procps
