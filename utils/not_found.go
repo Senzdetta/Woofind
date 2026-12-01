@@ -17,20 +17,23 @@ func NotFound(input string) bool {
 
     if os.IsNotExist(err) {
         if strings.HasSuffix(input, "/") {
-            fmt.Printf(
+            fmt.Fprintf(
+                os.Stderr,
                 "%s[!] %sDirectory: %s%s %snot found!\n",
                 color.R, color.N, color.GG, input, color.N,
             )
             os.Exit(1)
         } else {
-            fmt.Printf(
+            fmt.Fprintf(
+                os.Stderr,
                 "%s[!] %sFile: %s%s %snot found!\n",
                 color.R, color.N, color.GG, input, color.N,
             )
             os.Exit(1)
         }
     } else {
-        fmt.Printf(
+        fmt.Fprintf(
+            os.Stderr,
             "%s[!] %sError accessing path: %s%s %s(%s%v%s)%s\n",
             color.R, color.N, color.GG, input, color.DG,
             color.CC, err, color.DG,
