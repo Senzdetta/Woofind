@@ -25,8 +25,8 @@ The author is not responsible for any damage, data loss, or issues that may resu
 ## Installation
 Quick install:
 ```bash
-git clone https://github.com/Senzdetta/Woofind
-bash Woofind/install.sh
+git clone https://github.com/Senzdetta/Woofind --depth 1
+bash Woofind/install.sh --home $HOME
 ```
 For more detailed installation instructions, see [install](.docs/install.md).
 

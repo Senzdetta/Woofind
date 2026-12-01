@@ -2,8 +2,8 @@
 
 Usage:
 ```bash
-git clone https://github.com/Senzdetta/Woofind
-bash Woofind/install.sh # <options...>
+git clone https://github.com/Senzdetta/Woofind --depth 1
+bash Woofind/install.sh --home $HOME # <options...>
 ```
 
 Optional options (can be used together):
