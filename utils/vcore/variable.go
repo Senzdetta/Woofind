@@ -4,7 +4,7 @@ package vcore
 
 const (
     Name = "Woofind"
-    Version = "v0.1.20261204"
+    Version = "v0.1.20261208"
     Developer = "Senzdetta"
     Homepage = "https://github.com/Senzdetta/Woofind"
 )
