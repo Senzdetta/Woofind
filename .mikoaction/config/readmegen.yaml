@@ -1,6 +1,6 @@
 output: README.md
 project: Woofind
-version: "v0.1.20261208"
+version: "v0.1.20261209"
 language: go
 platform: linux
 license: GPL-3.0
