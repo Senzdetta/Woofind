@@ -2,8 +2,8 @@ appname: "woofind"
 appsource: "woofind.go"
 
 platform: [
-    "linux"
-    "android"
+    "linux",
+    "android",
 ]
 
 group iargs: {

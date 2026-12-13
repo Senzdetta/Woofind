@@ -4,18 +4,21 @@ package invinput
 
 import (
     "fmt"
+    "os"
     "strings"
     "github.com/Senzdetta/Woofind/utils/color"
     "github.com/Senzdetta/Woofind/utils/vcore"
 )
 
 func MissingArgument() {
-    fmt.Printf(
+    fmt.Fprintf(
+        os.Stderr,
         "%s[!] %sMissing argument!\n",
         color.R, color.N,
     )
 
-    fmt.Printf(
+    fmt.Fprintf(
+        os.Stderr,
         "%s[!] %sTry: %s%s --help%s\n",
         color.R, color.N, color.GG, strings.ToLower(vcore.Name), color.N,
     )

@@ -1,6 +1,6 @@
 function blsys::install() {
     import "(
-        universe
+        imod:universe
     )"
 
     while [[ ${#} -gt 0 ]]; do 
@@ -23,6 +23,7 @@ function blsys::install() {
         command blsys --runcmd "
             command go mod tidy
             command go build \
+                -buildvcs=false \
                 -ldflags='-s -w' \
                 -trimpath \
                 -o ${__app_path__}/${__appname__} \

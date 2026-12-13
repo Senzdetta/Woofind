@@ -1,5 +1,4 @@
 {
     "Command": "--version",
-    "Args": "",
     "Description": "show version information"
 }

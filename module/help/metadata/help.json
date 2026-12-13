@@ -1,5 +1,4 @@
 {
     "Command": "--help",
-    "Args": "",
-    "Description": "show help information"
+    "Description": "show help menu"
 }
