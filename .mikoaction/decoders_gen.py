@@ -1,10 +1,12 @@
+#!/usr/bin/env python3
+# https://github.com/Senzdetta/Woofind
+
 import os
 import re
 import sys
 from pathlib import Path
 
-script_dir = Path(__file__).resolve().parent
-project_root = script_dir.parent
+project_root = Path(os.getenv("__root_project__")).resolve()
 
 input_file = project_root / "module" / "decode" / "brute.go"
 output_file = project_root / "module" / "list" / "list" / "decoders.txt"
@@ -41,3 +43,5 @@ def generate_decoderlist():
 
 if __name__ == "__main__":
     generate_decoderlist()
+
+# Copyright (c) 2026 Senzdetta

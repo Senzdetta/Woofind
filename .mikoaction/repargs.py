@@ -1,11 +1,13 @@
+#!/usr/bin/env python3
+# https://github.com/Senzdetta/Woofind
+
 import glob
 import json
 import os
 import sys
 from pathlib import Path
 
-script_dir = Path(__file__).resolve().parent
-project_root = script_dir.parent
+project_root = Path(os.getenv("__root_project__")).resolve()
 
 list_dir = project_root / "module" / "list" / "list"
 metafile = project_root / "module" / "help" / "metadata" / "list.json"
@@ -51,3 +53,5 @@ def update_list_metadata():
 
 if __name__ == "__main__":
     update_list_metadata()
+
+# Copyright (c) 2026 Senzdetta
