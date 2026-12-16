@@ -1,6 +1,4 @@
-if [[ "${__depmode__}" == 'install' ]]; then
-    install 'golang::golang-go::go'
-    install 'coreutils'
-    install 'procps'
-    install 'inetutils::inet-utils::hostname'
-fi
+install 'golang::golang-go::go'
+install 'coreutils'
+install 'procps'
+install 'inetutils::inet-utils::hostname'
