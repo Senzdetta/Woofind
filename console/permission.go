@@ -6,14 +6,14 @@ import (
     "os"
     "strconv"
     "strings"
+    "github.com/Senzdetta/Woofind/utils"
     "github.com/Senzdetta/Woofind/module/permission"
-    "github.com/Senzdetta/Woofind/utils/invinput"
 )
 
 type Permission struct{}
 func (c Permission) Execute(args []string) {
     if len(args) < 3 {
-        invinput.MissingArgument()
+        utils.MissingArgument()
         os.Exit(1)
     }
 

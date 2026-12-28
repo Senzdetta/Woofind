@@ -1,6 +1,6 @@
 // https://github.com/Senzdetta/Woofind
 
-package invinput
+package utils
 
 import (
     "fmt"
@@ -10,11 +10,11 @@ import (
     "github.com/Senzdetta/Woofind/utils/vcore"
 )
 
-func InvalidOption(input string) {
+func MissingArgument() {
     fmt.Fprintf(
         os.Stderr,
-        "%s[!] %sInvalid option: %s%s%s\n",
-        color.R, color.N, color.GG, input, color.N,
+        "%s[!] %sMissing argument!\n",
+        color.R, color.N,
     )
 
     fmt.Fprintf(

@@ -6,7 +6,7 @@ import (
     "runtime"
 )
 
-func OS() string {
+func System() string {
     return runtime.GOOS
 }
 

@@ -6,14 +6,14 @@ import (
     "os"
     "strconv"
     "strings"
+    "github.com/Senzdetta/Woofind/utils"
     "github.com/Senzdetta/Woofind/module/patternscan"
-    "github.com/Senzdetta/Woofind/utils/invinput"
 )
 
 type Patternscan struct{}
 func (c Patternscan) Execute(args []string) {
     if len(args) < 3 {
-        invinput.MissingArgument()
+        utils.MissingArgument()
         os.Exit(1)
     }
 

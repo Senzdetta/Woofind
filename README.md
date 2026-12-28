@@ -1,5 +1,5 @@
 <div align="center">
-    <img src="https://img.shields.io/badge/Woofind-v0.20261227.0652-blue?style=square&logo=go&v=1" />
+    <img src="https://img.shields.io/badge/Woofind-v0.20261228.2156-blue?style=square&logo=go&v=1" />
     <img src="https://img.shields.io/badge/Platform-Linux-blue?style=square&logo=linux&v=1" />
     <a href="LICENSE">
         <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=square&logo=github&v=1" />

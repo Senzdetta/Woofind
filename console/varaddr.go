@@ -4,14 +4,14 @@ package console
 
 import (
     "os"
+    "github.com/Senzdetta/Woofind/utils"
     "github.com/Senzdetta/Woofind/module/varaddr"
-    "github.com/Senzdetta/Woofind/utils/invinput"
 )
 
 type Varaddr struct{}
 func (c Varaddr) Execute(args []string) {
     if len(args) < 3 {
-        invinput.MissingArgument()
+        utils.MissingArgument()
         os.Exit(1)
     }
 

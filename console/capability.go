@@ -6,14 +6,14 @@ import (
     "os"
     "strconv"
     "strings"
+    "github.com/Senzdetta/Woofind/utils"
     "github.com/Senzdetta/Woofind/module/capability"
-    "github.com/Senzdetta/Woofind/utils/invinput"
 )
 
 type Capability struct{}
 func (c Capability) Execute(args []string) {
     if len(args) < 3 {
-        invinput.MissingArgument()
+        utils.MissingArgument()
         os.Exit(1)
     }
 

@@ -4,14 +4,14 @@ package console
 
 import (
     "os"
+    "github.com/Senzdetta/Woofind/utils"
     "github.com/Senzdetta/Woofind/module/decode"
-    "github.com/Senzdetta/Woofind/utils/invinput"
 )
 
 type Decode struct{}
 func (c Decode) Execute(args []string) {
     if len(args) < 3 {
-        invinput.MissingArgument()
+        utils.MissingArgument()
         os.Exit(1)
     }
 
